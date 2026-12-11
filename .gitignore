@@ -3,3 +3,4 @@
 .claude/
 site-kit/
 node_modules/
+.env*
