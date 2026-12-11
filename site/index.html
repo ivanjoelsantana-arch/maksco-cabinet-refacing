@@ -65,7 +65,7 @@ section{position:relative}
 /* ============ LOADER ============ */
 .ld{position:fixed;inset:0;z-index:10000;perspective:2200px;perspective-origin:50% 50%;overflow:hidden}
 .ld-door{position:absolute;top:0;bottom:0;width:50.4%;background:
-  radial-gradient(120% 80% at 50% 50%,var(--bg2),var(--bg) 70%);transition:transform 1.35s cubic-bezier(.75,0,.18,1);will-change:transform;backface-visibility:hidden}
+  radial-gradient(120% 80% at 50% 50%,var(--bg2),var(--bg) 70%);transition:transform 1.6s cubic-bezier(.6,0,.2,1),opacity .9s cubic-bezier(.4,0,.2,1) .6s;will-change:transform,opacity;backface-visibility:hidden}
 .ld-l{left:0;transform-origin:0 50%}
 .ld-r{right:0;transform-origin:100% 50%}
 .ld-door::before{content:"";position:absolute;inset:clamp(14px,2.2vw,30px);border-radius:6px;border:1px solid color-mix(in oklch,var(--ink) 9%,transparent);
@@ -73,10 +73,10 @@ section{position:relative}
 .ld-door::after{content:"";position:absolute;top:50%;width:5px;height:min(130px,16vh);margin-top:max(-65px,-8vh);border-radius:6px;background:var(--accent);opacity:0;transition:opacity .5s var(--ease),transform .6s var(--ease);transform:scaleY(.4);box-shadow:0 0 24px color-mix(in oklch,var(--accent) 60%,transparent)}
 .ld-l::after{right:clamp(30px,3.4vw,52px)}.ld-r::after{left:clamp(30px,3.4vw,52px)}
 .ld.handles .ld-door::after{opacity:1;transform:none}
-.ld .shade{position:absolute;inset:0;background:oklch(0.08 0.02 266);opacity:0;transition:opacity 1.35s cubic-bezier(.75,0,.18,1)}
 .ld.open .ld-l{transform:rotateY(-96deg)}
 .ld.open .ld-r{transform:rotateY(96deg)}
-.ld.open .shade{opacity:.85}
+.ld.open{pointer-events:none}
+.ld.open .ld-door{opacity:0}
 .ld-stage{position:absolute;inset:0;z-index:3;display:grid;place-items:center;transition:opacity .45s ease,transform .7s var(--ease)}
 .ld.exit .ld-stage,.ld.open .ld-stage{opacity:0;transform:scale(.97)}
 .ld-center{position:relative;text-align:center}
@@ -562,7 +562,6 @@ footer{background:var(--bg);border-top:1px solid var(--hair);padding:clamp(70px,
 <div class="ld" id="ld" aria-hidden="true">
   <div class="ld-door ld-l"></div>
   <div class="ld-door ld-r"></div>
-  <div class="shade"></div>
   <div class="ld-stage">
     <canvas id="ldMist"></canvas>
     <div class="ld-center">
@@ -1127,7 +1126,7 @@ const Loader=(function(){
       document.body.classList.remove('loading');
       $('#hero').classList.add('go');
       document.dispatchEvent(new Event('loader:open'));
-      setTimeout(()=>{ld.classList.add('gone');ld.parentNode&&ld.parentNode.removeChild(ld);},1450);
+      setTimeout(()=>{ld.classList.add('gone');ld.parentNode&&ld.parentNode.removeChild(ld);},1700);
     },reduce?0:1500);
   }
   // doors open once the coat is done and the page has loaded (or 2.6s later at the latest)
